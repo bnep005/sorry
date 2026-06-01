@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>For You | Mutu 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body {
+  height: 100%; overflow: hidden;
+  background: #0d0608; color: #fff;
+  font-family: 'DM Sans', sans-serif; user-select: none;
+}
+
+/* PARTICLES */
+#particles { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+.particle {
+  position:absolute; border-radius:50%; opacity:0;
+  animation: particleFloat linear infinite;
+}
+@keyframes particleFloat {
+  0%   { transform:translateY(100vh) scale(0); opacity:0; }
+  10%  { opacity:0.6; }
+  90%  { opacity:0.3; }
+  100% { transform:translateY(-100px) scale(1.2); opacity:0; }
+}
+
+/* PAGES */
+.page {
+  position:fixed; inset:0; z-index:1;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  text-align:center; padding:40px 24px;
+  opacity:0; pointer-events:none;
+  transition:opacity 0.7s ease, transform 0.7s ease;
+  transform:translateY(30px);
+}
+.page.active  { opacity:1; pointer-events:all; transform:translateY(0); }
+.page.out     { opacity:0; pointer-events:none; transform:translateY(-30px); }
+
+/* ── PAGE 1: FORGIVENESS ── */
+#page1 { background:radial-gradient(ellipse at center bottom, rgba(200,60,90,0.3) 0%, transparent 70%); }
+.heart-anim { font-size:72px; margin-bottom:28px; display:block; animation:heartbeat 1.8s ease-in-out infinite; }
+@keyframes heartbeat {
+  0%,100% { transform:scale(1); }
+  30%     { transform:scale(1.18); }
+  60%     { transform:scale(1.08); }
+}
+#page1 h1 {
+  font-family:'Playfair Display',serif; font-size:clamp(28px,7vw,56px);
+  font-weight:700; line-height:1.2; margin-bottom:12px;
+  background:linear-gradient(135deg,#fff 40%,#f48c9f);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+}
+#page1 .subtitle { font-size:15px; font-weight:300; color:rgba(255,255,255,0.55); margin-bottom:48px; max-width:320px; line-height:1.8; }
+.forgive-btns { display:flex; gap:20px; justify-content:center; flex-wrap:wrap; position:relative; }
+.btn-yes {
+  background:linear-gradient(135deg,#e8637a,#c0455b); color:white; border:none;
+  padding:16px 44px; border-radius:50px; font-size:16px; font-family:'DM Sans',sans-serif;
+  cursor:pointer; transition:transform 0.2s, box-shadow 0.2s;
+  box-shadow:0 8px 32px rgba(232,99,122,0.45); z-index:10;
+}
+.btn-yes:hover { transform:translateY(-3px) scale(1.05); box-shadow:0 12px 40px rgba(232,99,122,0.65); }
+.btn-no {
+  background:none; border:1px solid rgba(255,255,255,0.25); color:rgba(255,255,255,0.5);
+  padding:16px 44px; border-radius:50px; font-size:16px; font-family:'DM Sans',sans-serif;
+  cursor:pointer; white-space:nowrap;
+}
+.btn-no.escaped { position:fixed; z-index:999; }
+
+/* ── PAGE 2: GIFT BOX ── */
+#page2 { background:radial-gradient(ellipse at center, rgba(140,30,60,0.35) 0%, transparent 70%); gap:0; }
+
+.gift-wrap {
+  cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:0;
+  margin-bottom:32px;
+}
+.gift-wrap:hover .gift-emoji { animation:vibrate 0.15s linear infinite; }
+
+.gift-emoji {
+  font-size:100px; display:block; line-height:1;
+  animation:vibrate 0.18s linear infinite;
+}
+@keyframes vibrate {
+  0%,100% { transform:translate(0,0) rotate(0deg); }
+  20%     { transform:translate(-3px,1px) rotate(-2deg); }
+  40%     { transform:translate(3px,-1px) rotate(2deg); }
+  60%     { transform:translate(-2px,2px) rotate(-1deg); }
+  80%     { transform:translate(2px,-2px) rotate(1deg); }
+}
+
+.gift-sparkles {
+  font-size:22px; letter-spacing:8px; margin-top:6px;
+  animation:sparkle 1.5s ease-in-out infinite alternate;
+}
+@keyframes sparkle {
+  from { opacity:0.4; transform:scale(0.95); }
+  to   { opacity:1;   transform:scale(1.05); }
+}
+
+#page2 h2 {
+  font-family:'Playfair Display',serif; font-size:clamp(22px,5vw,42px);
+  font-weight:700; line-height:1.25; margin-bottom:12px;
+  background:linear-gradient(135deg,#fff 40%,#f48c9f);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+}
+#page2 .gift-msg {
+  font-size:15px; font-weight:300; color:rgba(255,255,255,0.55);
+  max-width:340px; line-height:1.8; margin-bottom:36px;
+}
+.btn-open {
+  background:linear-gradient(135deg,#e8637a,#c0455b); color:white; border:none;
+  padding:16px 48px; border-radius:50px; font-size:16px; font-family:'DM Sans',sans-serif;
+  cursor:pointer; transition:transform 0.2s, box-shadow 0.2s;
+  box-shadow:0 8px 32px rgba(232,99,122,0.45);
+}
+.btn-open:hover { transform:translateY(-3px) scale(1.04); box-shadow:0 12px 40px rgba(232,99,122,0.65); }
+
+/* ── PAGE 3: LETTER ── */
+#page3 {
+  background:radial-gradient(ellipse at top center, rgba(200,60,90,0.2) 0%, transparent 60%);
+  overflow-y:auto; justify-content:flex-start;
+  padding-top:60px; padding-bottom:60px;
+}
+.letter-card {
+  max-width:620px; width:100%;
+  background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1);
+  border-radius:24px; padding:clamp(28px,5vw,56px) clamp(24px,5vw,52px);
+  text-align:left; backdrop-filter:blur(10px);
+}
+.letter-card .dear {
+  font-family:'Playfair Display',serif; font-size:clamp(26px,4vw,38px);
+  font-weight:400; font-style:italic; color:#f48c9f; margin-bottom:28px; display:block;
+}
+.letter-card p { font-size:clamp(14px,2.2vw,16px); font-weight:300; line-height:1.95; color:rgba(255,255,255,0.78); margin-bottom:20px; }
+.letter-card p strong { color:white; font-weight:400; }
+.letter-card .quote-line {
+  border-left:3px solid #e8637a; padding-left:20px;
+  font-family:'Playfair Display',serif; font-style:italic;
+  font-size:clamp(16px,2.5vw,20px); color:rgba(255,255,255,0.9);
+  margin:28px 0; line-height:1.65;
+}
+.letter-card .sign { margin-top:36px; font-family:'Playfair Display',serif; font-style:italic; font-size:17px; color:rgba(255,255,255,0.55); }
+.letter-card .sign strong { display:block; font-size:26px; font-weight:700; font-style:italic; color:white; margin-top:4px; }
+.hearts-footer { display:flex; gap:14px; justify-content:center; margin-top:40px; font-size:26px; animation:heartbeat 2s ease-in-out infinite; }
+.final-quote { margin-top:24px; font-family:'Playfair Display',serif; font-style:italic; font-size:15px; color:rgba(255,255,255,0.3); max-width:400px; line-height:1.8; text-align:center; }
+
+/* ── PAGE 4: VIDEO ── */
+#page4 { background:radial-gradient(ellipse at center, rgba(100,20,40,0.4) 0%, transparent 70%); gap:24px; }
+.section-label { font-size:11px; letter-spacing:4px; text-transform:uppercase; color:#f48c9f; }
+#page4 h2 {
+  font-family:'Playfair Display',serif; font-size:clamp(22px,5vw,40px);
+  font-weight:400; font-style:italic; color:rgba(255,255,255,0.95); max-width:520px; line-height:1.3;
+}
+.video-wrap {
+  width:100%; max-width:580px; aspect-ratio:16/9;
+  border-radius:16px; overflow:hidden;
+  border:1px solid rgba(255,255,255,0.1); box-shadow:0 20px 80px rgba(0,0,0,0.7);
+}
+.video-wrap video { width:100%; height:100%; object-fit:cover; }
+
+/* SHARED NAV BTN */
+.nav-btn {
+  background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.15);
+  color:rgba(255,255,255,0.7); padding:12px 32px; border-radius:50px;
+  font-size:14px; font-family:'DM Sans',sans-serif;
+  cursor:pointer; transition:all 0.2s; margin-top:8px;
+}
+.nav-btn:hover { background:rgba(255,255,255,0.12); color:white; }
+
+/* CONFETTI */
+.conf { position:fixed; pointer-events:none; z-index:500; font-size:20px; animation:confDrop linear forwards; }
+@keyframes confDrop {
+  0%   { transform:translateY(-20px) rotate(0deg); opacity:1; }
+  100% { transform:translateY(110vh) rotate(720deg); opacity:0; }
+}
+</style>
+</head>
+<body>
+
+<div id="particles"></div>
+
+<!-- PAGE 1: FORGIVENESS -->
+<div class="page active" id="page1">
+  <span class="heart-anim">💗</span>
+  <h1>Will you forgive me,<br>Mutu?</h1>
+  <p class="subtitle">Your forgiveness means everything to me. I'm truly, deeply sorry.</p>
+  <div class="forgive-btns">
+    <button class="btn-yes" onclick="onYes()">Yes, I forgive you 💕</button>
+    <button class="btn-no" id="noBtn" onmouseover="runAway()" ontouchstart="runAway()">No</button>
+  </div>
+</div>
+
+<!-- PAGE 2: GIFT BOX -->
+<div class="page" id="page2">
+  <div class="gift-wrap" onclick="goTo('page3')">
+    <span class="gift-emoji">🎁</span>
+    <span class="gift-sparkles">✨ ✨ ✨</span>
+  </div>
+  <h2>A gift from my heart<br>to yours</h2>
+  <p class="gift-msg">
+    I put everything I feel into words, just for you.<br>
+    Tap the gift — or the button below — to open it.
+  </p>
+  <button class="btn-open" onclick="goTo('page3')">Open Your Gift 💝</button>
+</div>
+
+<!-- PAGE 3: LETTER -->
+<div class="page" id="page3">
+  <div class="letter-card">
+    <span class="dear">My dearest Mutu,</span>
+    <p>
+      I want you to know that I'm truly, deeply sorry — not just as words to move past this, but because I've sat with it, and I know I got it wrong.
+    </p>
+    <p>
+      <strong>You didn't deserve what happened.</strong> You have always shown up for me with so much love and patience, and I failed to give you the same in that moment.
+    </p>
+    <div class="quote-line">
+      "If I ever hurt you knowingly or unknowingly — I am deeply sorry. You are the most precious person in my life."
+    </div>
+    <p>
+      Every moment with you is something I hold close to my heart. Your smile, your warmth, your love — these are things I never want to lose, and I never want to be the reason you feel anything less than completely loved.
+    </p>
+    <p>
+      I hope you are happy, peaceful, and doing well. You deserve all the love and joy this world has to offer. Thank you for every smile, every laugh, every quiet moment. Take care of yourself, my love.
+    </p>
+    <div class="sign">
+      Forever yours,
+      <strong>Your Love ❤️</strong>
+    </div>
+  </div>
+  <div class="hearts-footer">💕 💖 💗</div>
+  <p class="final-quote">"You are and will always be the most beautiful chapter of my life."</p>
+  <button class="nav-btn" style="margin-top:32px;" onclick="goTo('page4')">Watch Our Special Memory 🎬</button>
+</div>
+
+<!-- PAGE 4: VIDEO -->
+<div class="page" id="page4">
+  <p class="section-label">Our special memory ❤️</p>
+  <h2>"Every moment with you<br>is a treasure I hold dear."</h2>
+  <div class="video-wrap">
+    <video controls autoplay loop>
+      <source src="my_mutu.mp4" type="video/mp4">
+    </video>
+  </div>
+</div>
+
+<script>
+  // Particles
+  const pc = document.getElementById('particles');
+  ['#e8637a','#f4b8c1','#c0455b','#ff9ab0','#fde8ec'].forEach(col => {
+    for (let i = 0; i < 7; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const s = 3 + Math.random() * 7;
+      p.style.cssText = `left:${Math.random()*100}vw;width:${s}px;height:${s}px;background:${col};animation-duration:${9+Math.random()*12}s;animation-delay:${Math.random()*16}s;`;
+      pc.appendChild(p);
+    }
+  });
+
+  // Page navigation
+  function goTo(id) {
+    document.querySelectorAll('video').forEach(v => { v.pause(); v.currentTime = 0; });
+    document.querySelectorAll('.page').forEach(p => {
+      p.classList.remove('active');
+      p.classList.add('out');
+    });
+    setTimeout(() => {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('out'));
+      const target = document.getElementById(id);
+      target.classList.add('active');
+
+      // Auto-scroll letter page
+      if (id === 'page3') {
+        target.scrollTop = 0;
+        setTimeout(() => {
+          const duration = 7000;
+          const distance = target.scrollHeight - target.clientHeight;
+          const start = performance.now();
+          function step(now) {
+            const elapsed = now - start;
+            const progress = Math.min(elapsed / duration, 1);
+            const ease = progress < 0.5 ? 2*progress*progress : -1+(4-2*progress)*progress;
+            target.scrollTop = ease * distance;
+            if (progress < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        }, 800);
+      }
+
+      // Autoplay video
+      if (id === 'page4') {
+        setTimeout(() => {
+          const v = target.querySelector('video');
+          if (v) v.play();
+        }, 400);
+      }
+    }, 350);
+  }
+
+  // No button runs away
+  function runAway() {
+    const btn = document.getElementById('noBtn');
+    btn.classList.add('escaped');
+    const margin = 20;
+    const maxX = window.innerWidth  - btn.offsetWidth  - margin;
+    const maxY = window.innerHeight - btn.offsetHeight - margin;
+    btn.style.left = (margin + Math.random() * maxX) + 'px';
+    btn.style.top  = (margin + Math.random() * maxY) + 'px';
+  }
+
+  // Yes → confetti → gift page
+  function onYes() {
+    launchConfetti();
+    setTimeout(() => goTo('page2'), 800);
+  }
+
+  // Confetti
+  function launchConfetti() {
+    const emojis = ['💕','🌸','💗','✨','💖','🌺','💝','🫶'];
+    for (let i = 0; i < 36; i++) {
+      const el = document.createElement('div');
+      el.className = 'conf';
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.top = '-30px';
+      el.style.animationDuration = (1.2 + Math.random() * 1.8) + 's';
+      el.style.animationDelay = (Math.random() * 1.2) + 's';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 4000);
+    }
+  }
+</script>
+</body>
+</html>
